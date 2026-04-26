@@ -1,0 +1,19 @@
+[project]
+name = "orosim"
+version = "2.1.0"
+description = "ORO-R-2 Tactical Nuclear Effects Simulator (1951) — physics models, Monte Carlo uncertainty, fallout plume, multi-bomb overlap correction"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2.0", "pandas>=3.0", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+test = ["pytest>=9.0"]
+
+[project.scripts]
+orosim = "orosim.cli:main"
+
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
