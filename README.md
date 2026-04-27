@@ -7,8 +7,25 @@ Based on declassified ORO-R-2 (Operations Research Office, Johns Hopkins Univers
 ## Installation
 
 ```bash
-pip install -e .
+make setup
+source .venv/bin/activate
 ```
+
+Manual equivalent:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[test]"
+```
+
+Locked reproducible install:
+
+```bash
+make setup
+```
+
+This uses [requirements-dev.lock.txt](/Users/jm4/Desktop/orosim/requirements-dev.lock.txt) when present, then installs the local package in editable mode without re-resolving dependencies.
 
 ## Usage
 
@@ -32,6 +49,14 @@ python3 -m orosim.cli radii 80 --vclass B --terrain urban
 ```bash
 python3 -m orosim.cli bench -n 50000
 ```
+
+### Sample Run
+
+```bash
+make run
+```
+
+This writes `sample_results.json` in the repo root.
 
 ### Programmatic API
 
@@ -113,7 +138,15 @@ except ValidationError as e:
 ## Testing
 
 ```bash
-python3 -m pytest tests/ -v
+make test
+```
+
+## Maintenance
+
+Refresh the pinned dependency snapshot after intentionally changing dependencies:
+
+```bash
+make lock
 ```
 
 53 tests covering: input validation (12), physics scaling (3), damage radii (6), casualty calculation (4), multi-bomb overlap (6), fallout (4), Monte Carlo (3), tactical planning (7), dataclass serialization (4), analyzer (2), visualization smoke (2).

@@ -26,6 +26,7 @@ Thumbs.db
 # Generated files
 *.png
 results.json
+sample_results.json
 bench_results.csv
 
 # Build
