@@ -1,14 +1,25 @@
 import logging
+from typing import Optional
+
 import numpy as np
 from orosim.physics import OROPhysics, CasualtyEstimate
 from orosim.exceptions import ValidationError, DeliveryProfileError
 
 logger = logging.getLogger(__name__)
 
+# Delivery profiles based on ORO-R-2 Para 31-32
+# Intelligence lag and reliability vary by platform type
 DELIVERY_PROFILES = {
+    # 1950s platforms
     'medium_bomber': {'lag_h': 12, 'reliability': 0.85, 'label': 'B-29 Medium Bomber'},
     'tactical_fighter': {'lag_h': 3, 'reliability': 0.95, 'label': 'F-84 Tactical Fighter'},
     'guided_missile': {'lag_h': 0.5, 'reliability': 0.75, 'label': 'Guided Missile'},
+    'light_bomber': {'lag_h': 8, 'reliability': 0.88, 'label': 'B-26 Light Bomber'},
+    'heavy_bomber': {'lag_h': 18, 'reliability': 0.82, 'label': 'B-36 Heavy Bomber'},
+    'attack_aircraft': {'lag_h': 2, 'reliability': 0.92, 'label': 'A-26 Attack Aircraft'},
+    # Artillery (see ORO-R-2 Para 38 on atomic artillery)
+    'atomic_cannon': {'lag_h': 1, 'reliability': 0.78, 'label': 'M65 Atomic Cannon'},
+    'howitzer': {'lag_h': 0.75, 'reliability': 0.80, 'label': '280mm Howitzer'},
 }
 
 TERRAIN_MAP = {
@@ -216,6 +227,7 @@ class OROTactical:
         wind_speed_mph: float = 15.0,
         wind_direction_deg: float = 270.0,
         mc_simulations: int = 10000,
+        seed: Optional[int] = None,
     ) -> dict:
         profile = OROTactical._get_delivery_profile(delivery_type)
 
@@ -227,9 +239,11 @@ class OROTactical:
 
         mc = OROPhysics.monte_carlo_casualties(
             troop_count, area_sq_mi, yield_kt, multibomb['vulnerability'],
-            multibomb['terrain'], mc_simulations, seed=42,
+            multibomb['terrain'], mc_simulations, seed=seed,
         )
 
+        # time_hours uses delivery lag as a proxy for H+N fallout decay time
+        # (time elapsed between detonation and assessment)
         fallout = OROPhysics.calculate_fallout(
             yield_kt, wind_speed_mph, time_hours=profile['lag_h'],
             wind_direction_deg=wind_direction_deg,

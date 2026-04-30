@@ -68,6 +68,8 @@ class OROSensitivity:
             base_v_class, base_terrain, n_simulations, seed=seed,
         )
         base_dead_p50 = base_mc['dead']['p50']
+        base_fallout = OROPhysics.calculate_fallout(base_yield_kt, base_wind_speed_mph, 3.0)
+        base_dose_rate = base_fallout.dose_rate_rads_hr
 
         params = {
             'yield_kt': base_yield_kt,
@@ -114,7 +116,10 @@ class OROSensitivity:
             if len(samples) >= 3:
                 samples_arr = np.array(samples, dtype=float)
                 ci_result = _ci(samples_arr)
-                elasticity = float((np.mean(samples_arr) - base_dead_p50) / base_dead_p50 * 100) if base_dead_p50 > 0 else 0.0
+                if param_name == 'wind_speed_mph':
+                    elasticity = float((np.mean(samples_arr) - base_dose_rate) / base_dose_rate * 100) if base_dose_rate > 0 else 0.0
+                else:
+                    elasticity = float((np.mean(samples_arr) - base_dead_p50) / base_dead_p50 * 100) if base_dead_p50 > 0 else 0.0
                 results.append(SensitivityResult(
                     parameter=param_name,
                     baseline_value=base_val,

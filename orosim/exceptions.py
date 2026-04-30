@@ -26,3 +26,16 @@ class TerrainError(ValidationError):
 
 class DeliveryProfileError(ValidationError):
     """Raised for unknown delivery profile types."""
+
+
+class ResourceLimitError(OROSIMError):
+    """Raised when resource limits are exceeded."""
+
+    def __init__(self, resource: str, requested: int, maximum: int):
+        self.resource = resource
+        self.requested = requested
+        self.maximum = maximum
+        super().__init__(
+            f"Resource limit exceeded for '{resource}': "
+            f"requested {requested:,}, maximum {maximum:,}"
+        )

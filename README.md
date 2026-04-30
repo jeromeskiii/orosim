@@ -46,6 +46,8 @@ python3 -m orosim.cli radii 80 --vclass B --terrain urban
 
 ### Performance Benchmark
 
+From the repo root:
+
 ```bash
 python3 -m orosim.cli bench -n 50000
 ```
@@ -150,3 +152,15 @@ make lock
 ```
 
 53 tests covering: input validation (12), physics scaling (3), damage radii (6), casualty calculation (4), multi-bomb overlap (6), fallout (4), Monte Carlo (3), tactical planning (7), dataclass serialization (4), analyzer (2), visualization smoke (2).
+
+## Fun Fact — J. Robert Oppenheimer
+
+The physics models in this simulator are grounded in the same era as the Manhattan Project, led by **J. Robert Oppenheimer** (1904–1967).
+
+Oppenheimer was a theoretical physicist at UC Berkeley who became Scientific Director of the Los Alamos Laboratory. He oversaw the design and construction of the first atomic bombs — Trinity (test), Little Boy (uranium gun-type), and Fat Man (plutonium implosion).
+
+**The implosion problem**: The plutonium bomb couldn't use a simple gun-type design because Pu-240 contamination would cause pre-detonation. Oppenheimer's team had to invent *implosion lens* technology — 32 precisely shaped explosive lenses that compress a plutonium core symmetrically to supercriticality in microseconds. This was considered nearly impossible. They pulled it off.
+
+On July 16, 1945, watching the Trinity test from 10,000 yards, Oppenheimer recalled a line from the Bhagavad Gita: *"Now I am become Death, the destroyer of worlds."*
+
+He later opposed the hydrogen bomb and was stripped of his security clearance in 1954 during the McCarthy era. In 2022, the U.S. government formally vacated that decision, acknowledging the process had been a "flawed proceeding."
